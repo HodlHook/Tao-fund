@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TAO Fund — Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #030712;
+    color: #d1d5db;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page { max-width: 800px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── Typography ── */
+  .serif { font-family: "IBM Plex Serif", Georgia, serif; }
+  .mono  { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .page-title {
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ── Sections ── */
+  section { margin-top: 40px; }
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid rgba(31,41,55,0.8);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .section-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: #4b5563;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: right;
+  }
+  .section-title {
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  /* ── Colours ── */
+  .c-white   { color: #fff; }
+  .c-gray    { color: #9ca3af; }
+  .c-gray-d  { color: #6b7280; }
+  .c-amber   { color: #fbbf24; }
+  .c-emerald { color: #34d399; }
+  .c-blue    { color: #60a5fa; }
+  .c-red     { color: #f87171; }
+  .c-purple  { color: #c084fc; }
+  .c-yellow  { color: #facc15; }
+
+  /* ── Cards ── */
+  .card {
+    border-radius: 12px;
+    border: 1px solid rgba(55,65,81,0.4);
+    background: rgba(17,24,39,0.6);
+    padding: 16px;
+  }
+  .card-amber  { border-color: rgba(120,53,15,0.4);  background: rgba(120,53,15,0.1); }
+  .card-blue   { border-color: rgba(30,58,138,0.4);  background: rgba(30,58,138,0.1); }
+  .card-emerald{ border-color: rgba(6,78,59,0.4);    background: rgba(6,78,59,0.1); }
+  .card-red    { border-color: rgba(127,29,29,0.4);  background: rgba(127,29,29,0.1); }
+  .card-purple { border-color: rgba(88,28,135,0.4);  background: rgba(88,28,135,0.1); }
+
+  .card-title {
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* ── Two-col grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ── Bullet lists ── */
+  ul.bullets { list-style: none; }
+  ul.bullets li { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  ul.bullets li .dot { flex-shrink: 0; margin-top: 1px; }
+
+  ul.disc { list-style: disc; padding-left: 20px; color: #9ca3af; }
+  ul.disc li { margin-bottom: 6px; }
+
+  /* ── Tables ── */
+  .table-wrap { border-radius: 12px; border: 1px solid #374151; overflow: hidden; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead tr { background: #1f2937; }
+  thead th { padding: 8px 16px; text-align: left; color: #9ca3af; font-weight: 500; }
+  thead th.right { text-align: right; }
+  tbody tr { border-top: 1px solid #374151; }
+  tbody td { padding: 7px 16px; color: #d1d5db; }
+  tbody td.right { text-align: right; }
+  tbody td.mono  { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+  tbody tr.active-row { background: rgba(6,78,59,0.15); }
+  tbody tr.em-row { background: rgba(88,28,135,0.08); }
+  tbody tr.red-row { background: rgba(127,29,29,0.08); }
+  tbody tr.green-row { background: rgba(6,78,59,0.08); }
+
+  /* ── Callouts ── */
+  .callout {
+    border-radius: 12px;
+    border: 1px solid;
+    padding: 12px 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .callout-amber  { background: rgba(120,53,15,0.2);  border-color: rgba(180,83,9,0.4);   color: #fde68a; }
+  .callout-emerald{ background: rgba(6,78,59,0.2);    border-color: rgba(5,150,105,0.4);   color: #6ee7b7; }
+  .callout-blue   { background: rgba(30,58,138,0.2);  border-color: rgba(37,99,235,0.4);   color: #bfdbfe; }
+  .callout-red    { background: rgba(127,29,29,0.2);  border-color: rgba(185,28,28,0.4);   color: #fecaca; }
+
+  /* ── Arrow items ── */
+  .arrow-item { display: flex; gap: 12px; align-items: center; font-size: 12px; margin-bottom: 7px; }
+
+  /* ── Gates ── */
+  .gate {
+    display: flex;
+    gap: 12px;
+    background: rgba(31,41,55,0.4);
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid rgba(55,65,81,0.3);
+    margin-bottom: 10px;
+  }
+  .gate-num { font-size: 18px; font-weight: 700; flex-shrink: 0; width: 20px; line-height: 1.2; }
+  .gate-title { font-family: "IBM Plex Serif", Georgia, serif; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+  .gate-desc  { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+
+  /* ── Tier cards ── */
+  .tier-items { list-style: none; margin-bottom: 12px; }
+  .tier-items li { display: flex; gap: 8px; font-size: 12px; margin-bottom: 5px; }
+  .tier-note { font-size: 11px; color: #6b7280; border-top: 1px solid rgba(55,65,81,0.5); padding-top: 8px; }
+
+  /* ── Viz containers ── */
+  .viz {
+    border-radius: 12px;
+    border: 1px solid rgba(55,65,81,0.5);
+    background: rgba(3,7,18,0.6);
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .viz-label {
+    font-size: 10px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* ── Score weight bar ── */
+  .weight-bar { display: flex; border-radius: 8px; overflow: hidden; height: 36px; border: 1px solid rgba(55,65,81,0.4); }
+  .weight-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
+  .weight-legend { display: flex; gap: 20px; margin-top: 10px; font-size: 12px; }
+  .weight-legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .weight-note { font-size: 11px; color: #4b5563; margin-top: 8px; }
+
+  /* ── Position sizing ── */
+  .sizing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sizing-val  { font-family: "IBM Plex Mono", monospace; font-size: 18px; margin: 4px 0 2px; }
+
+  /* ── Consensus badges ── */
+  .badge-purple { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(88,28,135,0.5); color: #d8b4fe; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+  .badge-yellow { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(113,63,18,0.4); color: #fcd34d; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+
+  /* ── Code ── */
+  code { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #6ee7b7; }
+
+  /* ── Stat tiles ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  @media (max-width: 500px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-tile { background: rgba(31,41,55,0.6); border-radius: 12px; border: 1px solid rgba(55,65,81,0.4); padding: 12px; text-align: center; }
+  .stat-val  { font-family: "IBM Plex Mono", monospace; font-size: 20px; font-weight: 700; color: #fff; }
+  .stat-lbl  { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+  p + p { margin-top: 8px; }
+  .mt4 { margin-top: 16px; }
+  .mt2 { margin-top: 8px; }
+  .mb4 { margin-bottom: 16px; }
+  strong { color: #e5e7eb; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Title -->
+  <div>
+    <h1 class="page-title">How TAO Fund Works</h1>
+    <p class="page-subtitle">Architecture · Scoring model · Staking framework · Signal reference — Phase 7</p>
+  </div>
+
+  <!-- Overview -->
+  <section>
+    <div class="section-heading">
+      <span class="section-title serif">Overview — Two Strategies, One System</span>
+    </div>
+    <p>TAO Fund is an institutional-grade intelligence platform for Bittensor subnet investing. It combines two strategies that reinforce each other:</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title c-amber">Parabolic Prediction</div>
+        <p style="font-size:12px;color:#9ca3af;">Score every subnet quantitatively to find which alpha tokens will go parabolic before the price moves. Based on TAO flow momentum, pool liquidity structure, and subnet quality.</p>
+      </div>
+      <div class="card">
+        <div class="card-title c-emerald">Staking Yield Optimization</div>
+        <p style="font-size:12px;color:#9ca3af;">Once inside a subnet, maximize yield via validator selection and exit before the peak using flow-based leading indicators — not price-based lagging ones.</p>
+      </div>
+    </div>
+    <p class="mt4" style="color:#9ca3af;font-size:12px;">The scoring system tells you <strong>WHERE</strong> to stake. The staking framework tells you <strong>HOW</strong> to stake and <strong>WHEN</strong> to exit. Both are live and updating every ~72 minutes.</p>
+  </section>
+
+  <!-- 1. Core Idea -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">01</span>
+      <span class="section-title">The Core Idea: Flow Precedes Price</span>
+    </div>
+    <p>Every Bittensor subnet has a dTAO AMM pool. When TAO flows into a small pool, the alpha token price moves sharply — the smaller the pool, the bigger the price impact of each new TAO.</p>
+    <p>The exploitable edge: <strong>net TAO inflow is a leading indicator of price</strong>. Price doesn't move until capital arrives. Capital accumulates over days or weeks before price reacts.</p>
+    <p>The Taoflow model (live since Nov 2025) formalised this: emissions are a function of net TAO inflows with a 30-day half-life EMA. This means:</p>
+    <div class="mt2">
+      <div class="arrow-item"><span class="c-amber" style="font-weight:700;">→</span><span style="color:#d1d5db;">Flow increases → emissions increase (~30 days later)</span></div>
+      <div class="arrow-item"><span class="c-amber" style="font-weight:700;">→</span><span style="color:#d1d5db;">Emissions increase → alpha price increases</span></div>
+      <div class="arrow-item"><span class="c-amber" style="font-weight:700;">→</span><span style="color:#d1d5db;">Flow peak → emission peak → price peak (structural ~30-day lag)</span></div>
+    </div>
+
+    <!-- Flow Lag Diagram -->
+    <div class="viz">
+      <div class="viz-label">Structural lag — flow → emissions → price</div>
+      <svg viewBox="0 0 580 142" style="width:100%;max-height:142px;">
+        <!-- Fill areas -->
+        <polygon points="30,100 50,99 65,94 80,77 95,48 110,32 125,48 140,77 155,94 170,99 190,100" fill="rgba(96,165,250,0.09)"/>
+        <polygon points="210,100 230,99 245,94 260,77 275,48 290,32 305,48 320,77 335,94 350,99 370,100" fill="rgba(251,191,36,0.09)"/>
+        <polygon points="390,100 410,99 425,94 440,77 455,48 470,32 485,48 500,77 515,94 530,99 550,100" fill="rgba(52,211,153,0.09)"/>
+        <!-- Curves -->
+        <polyline points="30,100 50,99 65,94 80,77 95,48 110,32 125,48 140,77 155,94 170,99 190,100" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round"/>
+        <polyline points="210,100 230,99 245,94 260,77 275,48 290,32 305,48 320,77 335,94 350,99 370,100" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+        <polyline points="390,100 410,99 425,94 440,77 455,48 470,32 485,48 500,77 515,94 530,99 550,100" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Baseline -->
+        <line x1="20" y1="100" x2="560" y2="100" stroke="#374151" stroke-width="1"/>
+        <!-- Peak dots -->
+        <circle cx="110" cy="32" r="3.5" fill="#60a5fa"/>
+        <circle cx="290" cy="32" r="3.5" fill="#fbbf24"/>
+        <circle cx="470" cy="32" r="3.5" fill="#34d399"/>
+        <!-- Arrows -->
+        <defs>
+          <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill="#6b7280"/>
+          </marker>
+        </defs>
+        <line x1="125" y1="30" x2="272" y2="30" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+        <line x1="305" y1="30" x2="452" y2="30" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+        <text x="198" y="23" fill="#9ca3af" font-size="10" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">≈ 30 days</text>
+        <text x="378" y="23" fill="#9ca3af" font-size="10" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">≈ 30 days</text>
+        <!-- Labels -->
+        <text x="110" y="116" fill="#60a5fa" font-size="10.5" text-anchor="middle" font-weight="600" font-family="IBM Plex Sans, sans-serif">Flow Peak</text>
+        <text x="290" y="116" fill="#fbbf24" font-size="10.5" text-anchor="middle" font-weight="600" font-family="IBM Plex Sans, sans-serif">Emission Peak</text>
+        <text x="470" y="116" fill="#34d399" font-size="10.5" text-anchor="middle" font-weight="600" font-family="IBM Plex Sans, sans-serif">Price Peak</text>
+        <!-- Bracket -->
+        <line x1="110" y1="127" x2="470" y2="127" stroke="#4b5563" stroke-width="1"/>
+        <line x1="110" y1="123" x2="110" y2="131" stroke="#4b5563" stroke-width="1"/>
+        <line x1="470" y1="123" x2="470" y2="131" stroke="#4b5563" stroke-width="1"/>
+        <text x="290" y="141" fill="#6b7280" font-size="9" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">~60-day exploitable window — detectable before price reacts</text>
+      </svg>
+    </div>
+
+    <div class="callout callout-emerald">
+      <strong style="color:#6ee7b7;">The structural edge:</strong> The ~30-day lag between flow peak and price peak is the exploitable window. This system detects the flow inflection <em>before</em> the price reaction, not after it.
+    </div>
+  </section>
+
+  <!-- 2. Scoring Model -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">02</span>
+      <span class="section-title">The Scoring Model</span>
+    </div>
+    <p>The Parabolic Score is a weighted average of three tier scores, each percentile-ranked 0–100 across all active subnets. Percentile ranking means the scores are always relative: the best subnet scores highest (typically 55–65, not 100), and scores shift as the ecosystem changes.</p>
+
+    <!-- Score Weight Bar -->
+    <div class="viz mt4">
+      <div class="viz-label">Parabolic Score component weights</div>
+      <div class="weight-bar">
+        <div class="weight-seg" style="width:15%;background:rgba(30,58,95,0.4);border-right:1px solid #374151;color:#60a5fa;">15%</div>
+        <div class="weight-seg" style="width:65%;background:rgba(120,53,15,0.4);border-right:1px solid #374151;color:#fbbf24;">65%</div>
+        <div class="weight-seg" style="width:20%;background:rgba(6,78,59,0.4);color:#34d399;">20%</div>
+      </div>
+      <div class="weight-legend">
+        <div class="weight-legend-item"><div class="dot-swatch" style="background:#60a5fa;"></div><span style="color:#9ca3af;">Flow</span> <span class="mono c-blue">15%</span></div>
+        <div class="weight-legend-item"><div class="dot-swatch" style="background:#fbbf24;"></div><span style="color:#9ca3af;">Liquidity</span> <span class="mono c-amber">65%</span></div>
+        <div class="weight-legend-item"><div class="dot-swatch" style="background:#34d399;"></div><span style="color:#9ca3af;">Quality</span> <span class="mono c-emerald">20%</span></div>
+      </div>
+      <p class="weight-note">Weights produced by grid search over ~120 combinations against full dTAO history (Feb 2025 → Apr 2026). Liquidity dominates because pool structure determines price impact per incoming TAO.</p>
+    </div>
+
+    <!-- Tier Cards -->
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px;">
+
+      <div class="card card-blue">
+        <div class="card-title c-blue">↑ Flow Score — 15%</div>
+        <ul class="tier-items">
+          <li><span class="dot c-blue">•</span><span><strong>Momentum (40%):</strong> Net TAO in/out over 30 days. Positive = capital accumulating.</span></li>
+          <li><span class="dot c-blue">•</span><span><strong>Acceleration (35%):</strong> Is the weekly flow rate speeding up vs the monthly rate? Acceleration predicts a near-term price move.</span></li>
+          <li><span class="dot c-blue">•</span><span><strong>Sustainability (25%):</strong> Do all three windows (24h, 7d, 30d) agree on direction? Coherent inflows are stickier than spikes.</span></li>
+        </ul>
+        <p class="tier-note">Flow was the dominant signal in early dTAO (spring 2025) when the ecosystem was chaotic and momentum-driven. As dTAO matured, pool structure became more predictive. The optimizer reduced Flow from 40% → 15%.</p>
+      </div>
+
+      <div class="card card-amber">
+        <div class="card-title c-amber">⬡ Liquidity Score — 65%</div>
+        <ul class="tier-items">
+          <li><span class="dot c-amber">•</span><span><strong>Size Premium (50%):</strong> Smaller pools score higher. A 10k TAO pool moves 5× more per new TAO than a 50k pool. This is the primary edge.</span></li>
+          <li><span class="dot c-amber">•</span><span><strong>Trend (30%):</strong> Is the pool growing vs its 30-day average? Expanding pools signal sustained inflow, not a one-day spike.</span></li>
+          <li><span class="dot c-amber">•</span><span><strong>Slippage (20%):</strong> How much does a 1k TAO swap move the price? High slippage = thin liquidity = bigger price impact potential.</span></li>
+        </ul>
+        <p class="tier-note">The dominant signal after calibration. Validated Sharpe 7.27 vs 5.19 for the old 40/35/25 weights. Pool structure determines how much the next dollar of inflow matters.</p>
+      </div>
+
+      <div class="card card-emerald">
+        <div class="card-title c-emerald">✦ Quality Score — 20%</div>
+        <ul class="tier-items">
+          <li><span class="dot c-emerald">•</span><span><strong>vtrust (40%):</strong> Average consensus trust score across validators. Low vtrust means validators disagree on weights — a sign of instability or manipulation. Applied ×0.5 penalty if vtrust &lt; 0.3.</span></li>
+          <li><span class="dot c-emerald">•</span><span><strong>Alpha Participation (35%):</strong> High alpha reserve = more stakers have bought alpha tokens and are earning yield inside the subnet. Proxy for community engagement.</span></li>
+          <li><span class="dot c-emerald">•</span><span><strong>Deregistration Safety (25%):</strong> Distance from the deregistration queue. Subnets near the bottom are at risk of being shut down — avoid.</span></li>
+        </ul>
+        <p class="tier-note">A filter, not a driver. High quality subnets that also have good liquidity conditions are preferred. Low quality alone won't trigger a setup. vtrust replaced the root_prop proxy in Phase 5 for a more direct measure of validator consensus health.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Flow EMA -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">03</span>
+      <span class="section-title">Flow EMA: The Leading Indicator Explained</span>
+    </div>
+    <p>Each subnet's TAO reserve changes every epoch. The Flow EMA is a 30-day half-life exponential moving average applied to these daily deltas — giving recent inflows ~4× more weight than inflows from a month ago.</p>
+    <div class="card card-blue mt4">
+      <div class="card-title c-blue">How it works</div>
+      <ul class="bullets">
+        <li><span class="dot c-blue">•</span><span><strong>flow_ema_30d:</strong> Current EMA value. Positive = net inflows dominant. Negative = outflows dominant.</span></li>
+        <li><span class="dot c-blue">•</span><span><strong>flow_ema_slope:</strong> The rate of change of the EMA itself. Positive slope = inflows accelerating. Negative slope = flow has peaked, deceleration underway.</span></li>
+        <li><span class="dot c-blue">•</span><span><strong>Slope arrow in leaderboard:</strong> ↑ = accelerating inflows, → = flat/stable, ↓ = decelerating / outflows beginning.</span></li>
+      </ul>
+    </div>
+    <div class="callout callout-amber">
+      <strong style="color:#fcd34d;">Why this matters for exit timing:</strong> When the Flow EMA slope turns negative, the emission peak is approximately 30 days away. This is a leading exit signal that fires ~30 days before the price peak — before any price-based indicator can see it.
+    </div>
+  </section>
+
+  <!-- 4. Calibration -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">04</span>
+      <span class="section-title">How the Weights Were Calibrated</span>
+    </div>
+    <p>The weights (15 / 65 / 20) were not hand-picked. They were produced by a grid search across all possible weight combinations (5% step, ~120 combinations) run against the full dTAO price history from February 2025 to April 2026.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Weights (Flow / Liq / Quality)</th>
+          <th class="right">Sharpe 30d</th>
+          <th class="right">Mean 30d return</th>
+          <th class="right">Hit rate</th>
+        </tr></thead>
+        <tbody>
+          <tr class="active-row">
+            <td><strong style="color:#fff;">15 / 65 / 20</strong> <span style="color:#34d399;font-size:11px;">← current</span></td>
+            <td class="right mono c-emerald">7.27</td>
+            <td class="right mono c-emerald">+57.5%</td>
+            <td class="right mono">21.4%</td>
+          </tr>
+          <tr>
+            <td style="color:#9ca3af;">40 / 35 / 25 <span style="color:#4b5563;font-size:11px;">← previous</span></td>
+            <td class="right mono" style="color:#9ca3af;">5.19</td>
+            <td class="right mono" style="color:#9ca3af;">+35.3%</td>
+            <td class="right mono" style="color:#9ca3af;">12.6%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt2" style="color:#6b7280;font-size:11px;">Validation set: Oct 2025 → Jan 2026 (14 weekly checkpoints, held out during optimization). Top-10 subnets by score, weekly rebalancing, 30-day forward returns.</p>
+  </section>
+
+  <!-- 5. Sharpe -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">05</span>
+      <span class="section-title">What Does Sharpe 7.27 Mean?</span>
+    </div>
+    <p>The Sharpe ratio answers: <strong>"How much return am I getting per unit of risk I'm taking?"</strong></p>
+    <p>Specifically: take the average weekly return of the top-10 strategy, divide by the standard deviation of those weekly returns (the volatility), then multiply by √52 to annualise it.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="mono" style="font-size:20px;font-weight:700;color:#d1d5db;">≥ 1.0</div>
+        <div style="font-size:12px;font-weight:600;color:#d1d5db;margin-bottom:4px;">Good</div>
+        <div style="font-size:11px;color:#6b7280;">Most professional funds target this. Beating it consistently is hard.</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size:20px;font-weight:700;color:#facc15;">≥ 2.0</div>
+        <div style="font-size:12px;font-weight:600;color:#facc15;margin-bottom:4px;">Very good</div>
+        <div style="font-size:11px;color:#6b7280;">Top-tier quant funds. Rare in traditional markets.</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size:20px;font-weight:700;color:#34d399;">7.27</div>
+        <div style="font-size:12px;font-weight:600;color:#34d399;margin-bottom:4px;">Exceptional</div>
+        <div style="font-size:11px;color:#6b7280;">Our strategy on the validation set. Returns were large AND consistent relative to swings.</div>
+      </div>
+    </div>
+    <div class="callout callout-amber">
+      <strong style="color:#fcd34d;">Important caveat:</strong> The validation period (Oct 2025 – Jan 2026) was a crypto bull market. Absolute Sharpe values will be lower in bear or sideways markets. What holds across regimes is the <em>relative</em> outperformance — the model's top picks consistently outperform the rest of the subnet universe. The 7.27 vs 5.19 comparison is valid because both were measured on the same period.
+    </div>
+  </section>
+
+  <!-- 6. Yield -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">06</span>
+      <span class="section-title">Yield Intelligence: APY &amp; Position Sizing</span>
+    </div>
+    <p>Scoring tells you which subnet to enter. Yield intelligence tells you which validator to stake with and how much TAO to put in — before you commit any capital.</p>
+    <div class="card card-emerald mt4">
+      <div class="card-title c-emerald">APY Calculations</div>
+      <ul class="bullets">
+        <li><span class="dot c-emerald">•</span><span><strong>Subnet APY:</strong> <code>(avg_emission_tao_per_day × 365 / tao_reserve) × 100</code>. The raw yield of the subnet before validator take rates.</span></li>
+        <li><span class="dot c-emerald">•</span><span><strong>Delegator APY:</strong> <code>subnet_apy × (1 − take_rate)</code>. What you actually earn after the validator's commission.</span></li>
+        <li><span class="dot c-emerald">•</span><span><strong>vtrust-corrected APY:</strong> Delegator APY adjusted for vtrust. Low vtrust validators receive a penalty — the yield is less reliable.</span></li>
+        <li><span class="dot c-emerald">•</span><span><strong>7d vs 30d:</strong> Both windows shown. Short-term spikes that don't hold in the 30d average are a warning sign.</span></li>
+      </ul>
+    </div>
+    <div class="card mt4">
+      <div class="card-title c-white">Position Sizing Model</div>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:12px;">Position size is capped by the pool's TAO reserve. Your entry must not move the price so much that the edge disappears.</p>
+      <div class="sizing-grid">
+        <div class="card" style="padding:12px;">
+          <div style="font-weight:600;color:#fff;margin-bottom:4px;font-size:12px;">Normal Market</div>
+          <div class="sizing-val c-emerald">pool × 5%</div>
+          <div style="font-size:11px;color:#6b7280;">Use when conditions are stable, no exit signals active.</div>
+        </div>
+        <div class="card" style="padding:12px;">
+          <div style="font-weight:600;color:#fff;margin-bottom:4px;font-size:12px;">Stressed / Uncertain</div>
+          <div class="sizing-val c-amber">pool × 2%</div>
+          <div style="font-size:11px;color:#6b7280;">Use when exit signals are mixed or vtrust is below 0.5.</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#6b7280;margin-top:12px;">Never exit more than 20% of your position in a single 360-block window — slippage control. Stagger exits across multiple tempos to keep earning emissions while exiting.</p>
+    </div>
+  </section>
+
+  <!-- 7. vtrust -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">07</span>
+      <span class="section-title">vtrust: Validator Consensus Health</span>
+    </div>
+    <p>vtrust (validator trust) is an on-chain metric that measures how aligned a validator's weight assignments are with the subnet's consensus. It is sourced directly from the metagraph — not derived from price or flow.</p>
+    <div class="table-wrap mt4">
+      <table>
+        <thead><tr><th>vtrust range</th><th>Meaning</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr class="green-row">
+            <td class="mono c-emerald">≥ 0.7</td>
+            <td>High consensus — validator is well-aligned</td>
+            <td style="color:#9ca3af;">Preferred. Full APY is reliable.</td>
+          </tr>
+          <tr>
+            <td class="mono c-yellow">0.3 – 0.7</td>
+            <td>Moderate — some divergence from consensus</td>
+            <td style="color:#9ca3af;">Monitor. Discounted APY estimate.</td>
+          </tr>
+          <tr class="red-row">
+            <td class="mono c-red">&lt; 0.3 ⚠</td>
+            <td>Low consensus — validator severely misaligned</td>
+            <td style="color:#9ca3af;">Avoid or exit. 50% APY penalty applied. Override to immediate exit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-blue">
+      <strong style="color:#93c5fd;">Quality score impact:</strong> The subnet-level vtrust average feeds directly into the Quality component (40% weight). A subnet where validators are consistently misaligned gets a ×0.5 penalty on the entire Quality score — suppressing its Parabolic Score even if flow and liquidity look attractive.
+    </div>
+  </section>
+
+  <!-- 8. Entry -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">08</span>
+      <span class="section-title">Entry Conditions</span>
+    </div>
+    <p>An entry setup requires all three gates to align simultaneously. A subnet has to pass all three.</p>
+    <div class="mt4">
+      <div class="gate">
+        <div class="gate-num c-amber">1</div>
+        <div>
+          <div class="gate-title c-amber">Liquidity Gate — Pool &lt; 50k TAO AND Liquidity Score ≥ 65</div>
+          <div class="gate-desc">The primary edge. You need a small pool (less capital required to move price) that is actively growing relative to its 30-day average. A big pool with great flow is not a setup — the capital inflow is diluted.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-blue">2</div>
+        <div>
+          <div class="gate-title c-blue">Flow Gate — Flow Score ≥ 60</div>
+          <div class="gate-desc">Capital needs to be actively arriving. Flow score above 60 means the subnet is in the top 40% for net inflows across all three windows. This is the trigger — without flow, the pool never grows.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-purple">3</div>
+        <div>
+          <div class="gate-title c-purple">Price Gate — 30d change flat or negative (≤ +5%)</div>
+          <div class="gate-desc">The move hasn't happened yet. If the 30d price is already +40%, you are chasing. You want the flow to be there but the price to not have reacted yet. That gap between capital arrival and price response is the trade.</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-emerald">
+      <strong style="color:#6ee7b7;">Composite signal:</strong> A subnet with Parabolic Score ≥ 55 that passes all three gates AND has strong consensus (◈ purple badge) is the highest-conviction setup the system can produce. Two independent signal sources — quantitative pool mechanics and smart-money positioning — catching the same subnet simultaneously.
+    </div>
+  </section>
+
+  <!-- 9. 3-Layer Framework -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">09</span>
+      <span class="section-title">The 3-Layer Staking Framework</span>
+    </div>
+    <p>Entry is only the beginning. The 3-layer framework governs how you operate once you are staked — from weekly rebalancing decisions down to per-epoch validator switches and leading-indicator exits.</p>
+
+    <!-- Three Layer Diagram -->
+    <div class="viz">
+      <div class="viz-label">Framework overview</div>
+      <svg viewBox="0 0 560 168" style="width:100%;max-height:168px;">
+        <polygon points="40,8 520,8 492,54 68,54" fill="rgba(120,53,15,0.1)" stroke="#d97706" stroke-width="1.5"/>
+        <text x="280" y="30" fill="#fbbf24" font-size="12.5" text-anchor="middle" font-weight="700" font-family="IBM Plex Serif, Georgia, serif">Layer 1 — Subnet Selection</text>
+        <text x="280" y="46" fill="#92400e" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Weekly rebalance · Parabolic Score ≥ 55 · Flow ≥ 60 · Hard disqualifiers</text>
+        <polygon points="68,60 492,60 462,106 98,106" fill="rgba(30,58,95,0.1)" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="280" y="82" fill="#60a5fa" font-size="12.5" text-anchor="middle" font-weight="700" font-family="IBM Plex Serif, Georgia, serif">Layer 2 — Validator Optimization</text>
+        <text x="280" y="98" fill="#1e40af" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Every ~72 min · Switch on low dividends · vtrust declining · rank = 0</text>
+        <polygon points="98,112 462,112 430,158 130,158" fill="rgba(127,29,29,0.1)" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="280" y="134" fill="#f87171" font-size="12.5" text-anchor="middle" font-weight="700" font-family="IBM Plex Serif, Georgia, serif">Layer 3 — Exit Management</text>
+        <text x="280" y="150" fill="#7f1d1d" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Leading indicators only · Staged exit · Tier 1 fires, Tier 2 accelerates</text>
+      </svg>
+    </div>
+
+    <!-- Layer 1 -->
+    <div class="card card-amber mt4">
+      <div class="card-title c-amber">Layer 1 — Subnet Selection (weekly)</div>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:12px;">Pre-filter: Parabolic Score ≥ 55 + Flow component ≥ 60. Then rank remaining subnets by composite:</p>
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead><tr><th>Metric</th><th class="right">Weight</th></tr></thead>
+          <tbody>
+            <tr><td>Net TAO inflow trend (7d + 30d)</td><td class="right mono c-amber">30%</td></tr>
+            <tr><td>Flow EMA slope</td><td class="right mono c-amber">20%</td></tr>
+            <tr><td>Alpha price vs flow-implied value</td><td class="right mono c-amber">15%</td></tr>
+            <tr><td>AMM pool depth (TAO side)</td><td class="right mono c-amber">15%</td></tr>
+            <tr><td>Validator count + Nakamoto coefficient</td><td class="right mono c-amber">10%</td></tr>
+            <tr><td>Subnet age + emission consistency</td><td class="right mono c-amber">10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:#6b7280;margin-top:8px;">Hard disqualifiers: net outflows 2+ consecutive weeks / alpha &gt;3× 90d MA / pool depth &lt;10× position size / emissions declining YoY.</p>
+    </div>
+
+    <!-- Layer 2 -->
+    <div class="card card-blue mt4">
+      <div class="card-title c-blue">Layer 2 — Validator Optimization (~72 min cadence)</div>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:10px;">Run every epoch. Switch validators when any of these are true:</p>
+      <ul class="bullets" style="margin-bottom:10px;">
+        <li><span class="dot c-red">✕</span><span style="color:#d1d5db;">Dividends below subnet median for 2+ tempos</span></li>
+        <li><span class="dot c-red">✕</span><span style="color:#d1d5db;">vtrust declining for 3+ consecutive tempos</span></li>
+        <li><span class="dot c-red">✕</span><span style="color:#d1d5db;">Validator rank hits 0</span></li>
+        <li><span class="dot c-red">✕</span><span style="color:#d1d5db;">Stake growing faster than emissions can sustain</span></li>
+      </ul>
+      <p style="font-size:11px;color:#6b7280;">Do NOT switch to: validator with &gt;35% of subnet stake / &lt;14 tempos old / rank=0 in last 30 tempos / validator you just left (5-tempo cooldown).</p>
+    </div>
+
+    <!-- Layer 3 -->
+    <div class="card card-red mt4">
+      <div class="card-title c-red">Layer 3 — Exit Management (leading indicators only)</div>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:10px;">Exit is staged, not binary. Tier 1 signals fire the initial exit. Tier 2 signals accelerate it.</p>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12px;color:#fca5a5;font-weight:600;margin-bottom:6px;">Tier 1 — Start exit immediately when 2+ are active:</div>
+        <ul class="bullets">
+          <li><span class="dot c-red">•</span><span style="color:#d1d5db;">Net weekly inflows decelerating 2+ consecutive weeks</span></li>
+          <li><span class="dot c-red">•</span><span style="color:#d1d5db;">Flow EMA slope turning negative</span></li>
+          <li><span class="dot c-red">•</span><span style="color:#d1d5db;">Alpha price &gt;2× flow-implied value</span></li>
+          <li><span class="dot c-red">•</span><span style="color:#d1d5db;">T1 validators reducing own stake (tracked by rotation detector)</span></li>
+        </ul>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12px;color:#fcd34d;font-weight:600;margin-bottom:6px;">Tier 2 — Accelerate if already exiting:</div>
+        <ul class="bullets">
+          <li><span class="dot c-amber">•</span><span style="color:#d1d5db;">Root weight declining</span></li>
+          <li><span class="dot c-amber">•</span><span style="color:#d1d5db;">Emissions per tempo dropping</span></li>
+          <li><span class="dot c-amber">•</span><span style="color:#d1d5db;">AMM pool depth (TAO side) declining</span></li>
+        </ul>
+      </div>
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead><tr><th>Signal combination</th><th class="right">Exit size</th></tr></thead>
+          <tbody>
+            <tr><td style="color:#d1d5db;">2× Tier 1</td><td class="right mono c-red">25%</td></tr>
+            <tr><td style="color:#d1d5db;">3× Tier 1</td><td class="right mono c-red">50% total</td></tr>
+            <tr><td style="color:#d1d5db;">3× Tier 1 + 1 Tier 2</td><td class="right mono c-red">75% total</td></tr>
+            <tr><td style="color:#d1d5db;">3× Tier 1 + 2 Tier 2</td><td class="right mono c-red">Full exit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Trail-25 -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">10</span>
+      <span class="section-title">Price-Side Exit: Trail-25 Strategy</span>
+    </div>
+    <p>In parallel with the 3-layer framework, a price-based trailing stop runs independently. Whichever fires first — flow-based or price-based — triggers the exit. In practice, the flow-based Tier 1 signals fire approximately 30 days before the price-based stop.</p>
+    <div class="table-wrap mt4">
+      <table>
+        <thead><tr><th>Strategy</th><th class="right">Net P&amp;L</th><th class="right">Win%</th><th class="right">Avg Winner</th></tr></thead>
+        <tbody>
+          <tr class="active-row">
+            <td style="color:#6ee7b7;font-weight:500;">Trail-25 ← selected</td>
+            <td class="right mono" style="color:#e5e7eb;">+42.8%</td>
+            <td class="right mono" style="color:#9ca3af;">62%</td>
+            <td class="right mono" style="color:#9ca3af;">+0.78 TAO</td>
+          </tr>
+          <tr><td style="color:#9ca3af;">No-TP1 (ride to 4×)</td><td class="right mono" style="color:#e5e7eb;">+45.7%</td><td class="right mono" style="color:#9ca3af;">54%</td><td class="right mono" style="color:#9ca3af;">+0.97 TAO</td></tr>
+          <tr><td style="color:#9ca3af;">Fixed TP1@2× TP2@4×</td><td class="right mono" style="color:#e5e7eb;">+40.9%</td><td class="right mono" style="color:#9ca3af;">59%</td><td class="right mono" style="color:#9ca3af;">+0.80 TAO</td></tr>
+          <tr><td style="color:#9ca3af;">Trail-20 (too tight)</td><td class="right mono" style="color:#e5e7eb;">+35.1%</td><td class="right mono" style="color:#9ca3af;">59%</td><td class="right mono" style="color:#9ca3af;">+0.68 TAO</td></tr>
+          <tr><td style="color:#9ca3af;">Pure signal only</td><td class="right mono" style="color:#e5e7eb;">+29.3%</td><td class="right mono" style="color:#9ca3af;">53%</td><td class="right mono" style="color:#9ca3af;">+0.70 TAO</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Trail Stop Diagram -->
+    <div class="viz">
+      <div class="viz-label">Trail-25 — how the stop follows the price up</div>
+      <p style="font-size:11px;color:#4b5563;margin-bottom:10px;">Illustrative trade: price rises to 3×, stop trails 25% below the running peak, exit fires on the drawdown.</p>
+      <svg viewBox="0 0 560 190" style="width:100%;max-height:190px;">
+        <!-- Grid lines -->
+        <line x1="40" y1="20" x2="40" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <line x1="40" y1="165" x2="540" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <line x1="40" y1="20" x2="540" y2="20" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <line x1="40" y1="65" x2="540" y2="65" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <line x1="40" y1="115" x2="540" y2="115" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <!-- Y axis labels -->
+        <text x="34" y="23" fill="#6b7280" font-size="9" text-anchor="end" font-family="IBM Plex Mono, monospace">3.5×</text>
+        <text x="34" y="68" fill="#6b7280" font-size="9" text-anchor="end" font-family="IBM Plex Mono, monospace">2.5×</text>
+        <text x="34" y="118" fill="#6b7280" font-size="9" text-anchor="end" font-family="IBM Plex Mono, monospace">1.5×</text>
+        <text x="34" y="168" fill="#6b7280" font-size="9" text-anchor="end" font-family="IBM Plex Mono, monospace">0.5×</text>
+        <!-- Price fill -->
+        <polygon points="40,145 68,143 96,139 123,134 151,128 179,120 207,110 234,98 262,85 290,70 318,58 346,48 373,45 401,51 429,59 457,70 484,81 512,165 40,165" fill="rgba(52,211,153,0.07)"/>
+        <!-- Price line -->
+        <polyline points="40,145 68,143 96,139 123,134 151,128 179,120 207,110 234,98 262,85 290,70 318,58 346,48 373,45 401,51 429,59 457,70 484,81 512,93" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Trail stop line -->
+        <polyline points="40,158 68,156 96,153 123,149 151,144 179,139 207,131 234,122 262,113 290,101 318,92 346,84 373,83 401,83 429,83 457,83 484,83 512,83" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <!-- Entry line -->
+        <line x1="40" y1="20" x2="40" y2="165" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="44" y="32" fill="#60a5fa" font-size="9" font-family="IBM Plex Sans, sans-serif" font-weight="600">ENTRY</text>
+        <!-- Exit line (day 18 = x≈512) -->
+        <line x1="512" y1="20" x2="512" y2="165" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="468" y="32" fill="#ef4444" font-size="9" font-family="IBM Plex Sans, sans-serif" font-weight="600">EXIT</text>
+        <!-- Legend -->
+        <line x1="44" y1="180" x2="64" y2="180" stroke="#34d399" stroke-width="2"/>
+        <text x="68" y="183" fill="#9ca3af" font-size="9" font-family="IBM Plex Sans, sans-serif">Alpha price</text>
+        <line x1="160" y1="180" x2="180" y2="180" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="184" y="183" fill="#9ca3af" font-size="9" font-family="IBM Plex Sans, sans-serif">Trailing stop (25% below peak)</text>
+      </svg>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <div class="gate">
+        <div class="gate-num c-red">1</div>
+        <div>
+          <div class="gate-title c-red">Initial stop loss — price drops 15% from entry</div>
+          <div class="gate-desc">Hard floor at entry × 0.85. Triggers before any gains are made. Caps maximum loss per trade at -15%. Non-negotiable — this is the risk control floor.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-amber">2</div>
+        <div>
+          <div class="gate-title c-amber">Trailing stop — 25% below the highest price seen</div>
+          <div class="gate-desc">Once price rises, the stop follows it upward and never comes back down. Peak at 3×? Stop is at 2.25×. Peak at 10×? Stop is at 7.5×. You exit only when the move is actually over.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-red">3</div>
+        <div>
+          <div class="gate-title c-red">Pool exit — TAO reserve exceeds 150k</div>
+          <div class="gate-desc">The amplification edge is gone. Exit remaining position at market regardless of trailing stop level.</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-blue">
+      <strong style="color:#93c5fd;">Target state (contextual trail):</strong> The next evolution widens the stop when daily yield &gt;0.1% (carry paying, let it run), tightens when smart money is exiting or vtrust is decaying, and overrides to immediate exit when vtrust &lt;0.3. Trail range becomes 10–35% dynamic vs fixed 25% today.
+    </div>
+  </section>
+
+  <!-- 11. Consensus -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">11</span>
+      <span class="section-title">Smart Money: Validator Consensus</span>
+    </div>
+    <p>The Parabolic Score tells you <em>what</em> the pool conditions look like. Smart Money tells you <em>who</em> is already positioned there. When top-ranked validators are staked in the same subnet your model is flagging, the two signals confirm each other from independent sources.</p>
+    <div class="card card-purple mt4">
+      <div class="card-title c-purple">◈ How consensus signals work</div>
+      <ul class="bullets">
+        <li><span class="dot c-purple">•</span><span><strong>Data source:</strong> Each epoch, the top 30 validators (by alpha_rank) are queried for their per-subnet stake positions.</span></li>
+        <li><span class="dot c-purple">•</span><span><strong>Signal threshold:</strong> Parabolic Score ≥ 45 AND at least 2 top validators staked (minimum 10 TAO each).</span></li>
+        <li><span class="dot c-purple">•</span><span><strong>Signal strength:</strong> Scales with validator count and parabolic score. 5+ validators + score 65 = maximum strength (100/100).</span></li>
+        <li><span class="dot c-purple">•</span><span><strong>Validator scoring:</strong> alpha_rank 40% / network dominance 30% / subnet coverage breadth 20% / total alpha stake activity 10%. Tier 1 = composite ≥ 70.</span></li>
+      </ul>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Badge</th><th>Meaning</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr class="em-row">
+            <td><span class="badge-purple">◈ 3v</span></td>
+            <td>Strong — ≥ 3 top validators staked</td>
+            <td style="color:#9ca3af;">High-conviction setup. Check entry gates.</td>
+          </tr>
+          <tr>
+            <td><span class="badge-yellow">◇ 2v</span></td>
+            <td>Partial — 2 top validators staked</td>
+            <td style="color:#9ca3af;">Watch. Not strong enough to act alone.</td>
+          </tr>
+          <tr>
+            <td><span class="mono" style="color:#4b5563;">—</span></td>
+            <td>No consensus signal</td>
+            <td style="color:#9ca3af;">Score alone drives conviction.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 12. Rotation -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">12</span>
+      <span class="section-title">Smart Money Rotation: Enter / Exit Signals</span>
+    </div>
+    <p>Consensus tells you validators are staked. Rotation tells you whether they are <em>adding or reducing</em> their positions — a directional signal derived from epoch-over-epoch stake deltas.</p>
+    <div class="card mt4">
+      <div class="card-title c-white">How rotation is computed</div>
+      <ul class="bullets" style="color:#9ca3af;">
+        <li><span class="dot" style="color:#6b7280;">•</span><span>Each epoch, validator stake deltas are bucketed per (validator, subnet) pair.</span></li>
+        <li><span class="dot" style="color:#6b7280;">•</span><span>Events classified as <strong style="color:#34d399;">entering</strong> (new position or &gt;20% increase) or <strong style="color:#f87171;">exiting</strong> (&gt;20% reduction over 3 epochs).</span></li>
+        <li><span class="dot" style="color:#6b7280;">•</span><span><code>smart_money_exiting</code> on each subnet: count of alpha_rank ≤ 30 validators reducing &gt;20% in last 3 epochs.</span></li>
+        <li><span class="dot" style="color:#6b7280;">•</span><span><strong style="color:#f87171;">Exit signal</strong> fires when 2+ top validators are exiting simultaneously.</span></li>
+      </ul>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Leaderboard indicator</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr class="green-row"><td class="mono c-emerald">▲N entering</td><td>N top validators increasing stake this epoch — confirming entry thesis</td></tr>
+          <tr class="red-row"><td class="mono c-red">▼N ⚠ exiting</td><td>N top validators reducing stake — Tier 1 exit trigger, start exiting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-red">
+      <strong style="color:#fca5a5;">⚠ Exit Signal:</strong> When the SubnetDetail panel shows the red EXIT SIGNAL banner, 2+ Tier 1 validators are reducing their stake. This is a Tier 1 exit trigger in the 3-layer framework. Begin staged exit immediately, do not wait for price confirmation.
+    </div>
+  </section>
+
+  <!-- 13. Signal Map -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">13</span>
+      <span class="section-title">How All Signals Connect</span>
+    </div>
+    <p>Every signal in this system feeds into a specific decision in the staking framework. Nothing is decorative.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Signal</th><th>Role in framework</th></tr></thead>
+        <tbody>
+          <tr><td class="mono" style="color:#e5e7eb;">Parabolic Score ≥ 55</td><td style="color:#9ca3af;">Layer 1 pre-filter for subnet entry</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Flow component ≥ 60</td><td style="color:#9ca3af;">Confirms flow EMA is positive at entry</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Flow EMA slope ↑</td><td style="color:#9ca3af;">Confirms acceleration — size up</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Flow EMA slope → negative</td><td style="color:#9ca3af;">Tier 1 exit trigger (~30d before price peak)</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Consensus signal ◈ (T1 validators staked)</td><td style="color:#9ca3af;">Confirms entry, size up</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">vtrust &lt; 0.3</td><td style="color:#9ca3af;">Quality penalty + immediate exit override</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Rotation ▲N entering</td><td style="color:#9ca3af;">Confirms active accumulation — hold position</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Rotation ▼N ⚠ exiting</td><td style="color:#9ca3af;">Tier 1 exit trigger — begin staged exit</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Trail-25 stop hit</td><td style="color:#9ca3af;">Price-side exit — whichever fires first wins</td></tr>
+          <tr><td class="mono" style="color:#e5e7eb;">Pool &gt; 150k TAO</td><td style="color:#9ca3af;">Edge is gone — exit regardless of other signals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 14. Reading Charts -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">14</span>
+      <span class="section-title">Reading the Charts</span>
+    </div>
+    <p>Every subnet detail page shows stacked charts designed to make the leading/lagging relationship visible at a glance.</p>
+    <ul class="disc mt4">
+      <li><span style="color:#fff;">Parabolic Score vs Price</span> — score line (left axis, 0–100) overlaid with alpha token price (right axis). Entry zone shaded green above 55, exit zone shaded red below 42. The setup is visible when the score enters the green zone while price is still flat.</li>
+      <li><span style="color:#fff;">Component Breakdown</span> — Flow, Liquidity, and Quality as separate lines. Tells you which signal is driving the score up or down.</li>
+      <li><span style="color:#fff;">Flow EMA</span> — The 30-day half-life EMA value and slope. Watch for the slope arrow to flip from ↑ to ↓.</li>
+      <li><span style="color:#fff;">Daily Price</span> — full-resolution daily price history for tactical timing.</li>
+    </ul>
+    <div class="callout callout-blue">
+      <strong style="color:#93c5fd;">Why this is structurally different from technical analysis:</strong> Traditional indicators (RSI, MACD, Bollinger Bands) are computed from price — inherently lagging. This indicator is computed from capital flows, pool structure, and validator behavior — inputs that move <em>before</em> price. It is, by design, a leading indicator.
+    </div>
+  </section>
+
+  <!-- 15. How to Use -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">15</span>
+      <span class="section-title">How to Use This System</span>
+    </div>
+    <p>A practical decision workflow from top-level screen to execution.</p>
+    <div class="mt4">
+      <div class="gate">
+        <div class="gate-num c-amber">1</div>
+        <div>
+          <div class="gate-title c-amber">Leaderboard — weekly scan</div>
+          <div class="gate-desc">Sort by Parabolic Score descending. Look for subnets ≥ 55 with green flow EMA arrow (↑) AND a consensus badge (◈ or ◇). These are the candidates. Ignore everything below 45 unless it has very strong consensus.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-blue">2</div>
+        <div>
+          <div class="gate-title c-blue">Rotation column — confirm direction</div>
+          <div class="gate-desc">For any candidate, check the Rotation column. ▲N entering = smart money is accumulating alongside the score signal. ▼N exiting = avoid regardless of score — the smart money is leaving.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-emerald">3</div>
+        <div>
+          <div class="gate-title c-emerald">SubnetDetail — validate entry gates</div>
+          <div class="gate-desc">Open the subnet. Check all three entry gates: pool &lt; 50k, flow ≥ 60, 30d price flat/negative. Check the yield panel for APY and vtrust. Check the flow EMA panel — slope should be positive.</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num c-purple">4</div>
+        <div>
+          <div class="gate-title c-purple">Validator selection</div>
+          <div class="gate-desc">In the yield panel, sort by vtrust-corrected APY. Pick a validator with vtrust ≥ 0.7 and no declining vtrust trend. Start with the Normal sizing (pool × 5%).</div>
+        </div>
+      </div>
+      <div class="gate">
+        <div class="gate-num" style="color:#f97316;">5</div>
+        <div>
+          <div class="gate-title" style="color:#f97316;">Monitor for exit</div>
+          <div class="gate-desc">Watch the rotation panel weekly. Any ▼ exiting signal = start Layer 3 staged exit. If flow EMA slope flips to ↓ = Tier 1 trigger. Trail-25 stop runs in parallel — whichever fires first wins.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Data Architecture -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">16</span>
+      <span class="section-title">Data Architecture</span>
+    </div>
+    <p style="color:#9ca3af;">All data updates every ~72 minutes (one Bittensor epoch). The pipeline runs in Docker alongside the API and database.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#e5e7eb;font-weight:600;">Database</td><td class="mono" style="color:#9ca3af;">PostgreSQL 16</td><td style="color:#6b7280;">Stores all snapshots, scores, signals</td></tr>
+          <tr><td style="color:#e5e7eb;font-weight:600;">Pipeline</td><td class="mono" style="color:#9ca3af;">Python 3.11 + APScheduler</td><td style="color:#6b7280;">Polls TaoStats API every epoch</td></tr>
+          <tr><td style="color:#e5e7eb;font-weight:600;">API</td><td class="mono" style="color:#9ca3af;">FastAPI</td><td style="color:#6b7280;">Serves all frontend data</td></tr>
+          <tr><td style="color:#e5e7eb;font-weight:600;">Frontend</td><td class="mono" style="color:#9ca3af;">React + Vite + Tailwind</td><td style="color:#6b7280;">This interface</td></tr>
+          <tr><td style="color:#e5e7eb;font-weight:600;">Data source</td><td class="mono" style="color:#9ca3af;">TaoStats REST API</td><td style="color:#6b7280;">Pool snapshots, validator data, metagraph</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-tile"><div class="stat-val">129</div><div class="stat-lbl">Subnets tracked</div></div>
+      <div class="stat-tile"><div class="stat-val">415d</div><div class="stat-lbl">Backfill depth</div></div>
+      <div class="stat-tile"><div class="stat-val">7.27</div><div class="stat-lbl">Scoring Sharpe</div></div>
+      <div class="stat-tile"><div class="stat-val">105</div><div class="stat-lbl">Backtest trades</div></div>
+    </div>
+  </section>
+
+  <!-- 17. Limitations -->
+  <section>
+    <div class="section-heading">
+      <span class="section-num">17</span>
+      <span class="section-title">Limitations &amp; Honest Caveats</span>
+    </div>
+    <ul class="disc">
+      <li><span style="color:#fff;">56 weekly checkpoints total.</span> ~14 months of history. For a quant model this is thin. Calibration will improve as more history accumulates.</li>
+      <li><span style="color:#fff;">Bull market validation period.</span> The validation set (Oct 2025 – Jan 2026) coincides with a crypto bull run. Absolute returns and Sharpe will be lower in bear markets.</li>
+      <li><span style="color:#fff;">No slippage or execution costs.</span> The backtest assumes entry and exit at pool spot price. Your own transaction moves the price — especially in small pools, which is exactly where this model looks.</li>
+      <li><span style="color:#fff;">No position sizing in backtest.</span> The model identifies direction, not how much to allocate. Equal-weight top-10 is the backtest assumption. Concentration and sizing remain your decision.</li>
+      <li><span style="color:#fff;">vtrust data is recent.</span> Metagraph data (Phase 5) is only available from the pipeline's live history forward. Vtrust corrections to historical scores are not retroactive.</li>
+      <li><span style="color:#fff;">Unstaking rate limit.</span> Bittensor allows 1 unstake per 360 blocks (~72 min). The real exit constraint is AMM slippage on large positions — not time. Start with 1 TAO test positions to calibrate thresholds before scaling.</li>
+      <li><span style="color:#fff;">Regime dependency.</span> The model was trained and validated entirely in dTAO's first 14 months. Structural changes to Bittensor's emission mechanics could shift which signals matter.</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

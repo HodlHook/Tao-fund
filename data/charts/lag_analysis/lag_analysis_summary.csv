@@ -1,0 +1,11 @@
+netuid,name,n_days,flow_emission_opt_lag,flow_emission_max_corr,flow_price_opt_lag,flow_price_max_corr,emission_lag_vs_30d,price_lag_vs_30d
+7,Allways,409,3,0.4073007407915422,14,0.08182882143351772,SHORTER than 30d (actual=3d),SHORTER than 30d (actual=14d)
+87,Luminar Network,338,2,0.3993046662401411,0,0.08816831668435676,SHORTER than 30d (actual=2d),SHORTER than 30d (actual=0d)
+97,distil,313,1,0.8017145264514238,1,0.43822473524721745,SHORTER than 30d (actual=1d),SHORTER than 30d (actual=1d)
+70,NexisGen,395,1,0.6393092946866357,0,0.19289529303566957,SHORTER than 30d (actual=1d),SHORTER than 30d (actual=0d)
+47,EvolAI,413,2,0.40467375122760835,8,0.08798162933955678,SHORTER than 30d (actual=2d),SHORTER than 30d (actual=8d)
+102,ConnitoAI,257,4,0.9944527902007629,3,0.5336545401493454,SHORTER than 30d (actual=4d),SHORTER than 30d (actual=3d)
+107,Minos,301,2,0.4605487815998549,8,0.1662114575649342,SHORTER than 30d (actual=2d),SHORTER than 30d (actual=8d)
+15,ORO,409,2,0.43752793895677855,12,0.17618962310507572,SHORTER than 30d (actual=2d),SHORTER than 30d (actual=12d)
+80,dogelayer,373,4,0.3942947206085024,34,0.13792241222014767,SHORTER than 30d (actual=4d),"CONFIRMED (~30d, actual=34d)"
+109,Academia,270,4,0.4148794657626576,3,0.09379426380975574,SHORTER than 30d (actual=4d),SHORTER than 30d (actual=3d)

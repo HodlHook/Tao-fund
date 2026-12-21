@@ -1,0 +1,24 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+data/*.db
+data/*.sqlite
+*.log
+.DS_Store
+node_modules/
+frontend/dist/
+frontend/.next/
+
+# Claude Code local settings (may contain secrets)
+.claude/settings.local.json
+
+# DB dumps (private data)
+backups/
+*.sql
+*.sql.gz

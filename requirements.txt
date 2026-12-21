@@ -1,0 +1,42 @@
+# Database
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+
+# HTTP
+httpx==0.28.1
+tenacity==9.0.0
+
+# API
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Bittensor — NOT included here; causes Rust build failures on ARM Docker.
+# Install separately on the Ubuntu server if needed for Phase 2+ subtensor queries:
+#   pip install bittensor==8.5.1
+
+# Substrate RPC — pure Python, no Rust build required. Used for historical backfill.
+substrate-interface==1.7.11
+
+# Scheduling
+apscheduler==3.10.4
+
+# Data processing — used by scoring engines and backtesting
+pandas>=2.0
+numpy~=2.0.1
+
+# Backtesting
+vectorbt>=0.28
+
+# Config / env
+python-dotenv==1.0.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# Logging
+structlog==24.4.0
+
+# Utils
+python-dateutil==2.9.0
+pytz==2024.2
+tqdm==4.67.1

@@ -1,0 +1,86 @@
+{
+  "1": {
+    "description": "Apex is the original Bittensor text-prompting subnet. Miners compete to produce the highest-quality responses to natural language prompts, ranked by validators. One of the longest-running and most battle-tested subnets.",
+    "category": "LLM Inference",
+    "github": "https://github.com/macrocosm-os/prompting",
+    "website": null
+  },
+  "4": {
+    "description": "Targon is a multi-modal LLM inference subnet. Validators route inference requests across text, image, and code modalities to competing miners. Focused on verifiable, deterministic inference results.",
+    "category": "LLM Inference",
+    "github": "https://github.com/manifold-inc/targon",
+    "website": "https://targon.com"
+  },
+  "9": {
+    "description": "iota provides intelligence-based data aggregation and analysis, focusing on structured data extraction and synthesis for AI applications.",
+    "category": "Data",
+    "github": null,
+    "website": null
+  },
+  "10": {
+    "description": "Swap is a decentralized on-chain swap aggregator built on Bittensor. Miners find optimal swap routes across DEXs; validators verify routing quality and execution.",
+    "category": "DeFi",
+    "github": null,
+    "website": null
+  },
+  "12": {
+    "description": "Compute Horde is a decentralized GPU compute marketplace. Miners provide GPU jobs (ML training, rendering, computation); validators issue jobs and verify outputs via executor-based verification.",
+    "category": "Compute",
+    "github": "https://github.com/backend-developers-ltd/ComputeHorde",
+    "website": "https://computehorde.io"
+  },
+  "13": {
+    "description": "Data Universe (formerly DataHive) is a decentralized web data scraping and storage network. Miners crawl the web and store structured datasets; validators verify data freshness and integrity.",
+    "category": "Data",
+    "github": "https://github.com/macrocosm-os/data-universe",
+    "website": null
+  },
+  "16": {
+    "description": "BitAds is a decentralized web advertising network on Bittensor. Miners host and serve ads; validators verify impression authenticity and click quality.",
+    "category": "Advertising",
+    "github": "https://github.com/eseckft/BitAds.ai",
+    "website": "https://bitads.ai"
+  },
+  "32": {
+    "description": "ItsAI is a text classification and content labeling subnet. Miners run classification models; validators check label consistency and quality for AI training datasets.",
+    "category": "Data Labeling",
+    "github": null,
+    "website": null
+  },
+  "34": {
+    "description": "BitMind specializes in AI-generated content detection — deepfakes, synthetic images, and manipulated media. Miners run detection models; validators benchmark against known synthetic content.",
+    "category": "AI Safety",
+    "github": "https://github.com/bitmind-ai/bitmind-subnet",
+    "website": "https://bitmind.ai"
+  },
+  "40": {
+    "description": "Chunking is a RAG-optimization subnet. Miners implement text chunking strategies for retrieval-augmented generation; validators score chunk quality by downstream retrieval accuracy.",
+    "category": "Data / RAG",
+    "github": "https://github.com/VectorChat/chunking_subnet",
+    "website": null
+  },
+  "52": {
+    "description": "Dojo is a synthetic data generation subnet for AI training. Miners generate diverse, high-quality synthetic datasets; validators evaluate data quality and diversity for downstream ML use.",
+    "category": "Synthetic Data",
+    "github": "https://github.com/tensorplex-labs/dojo",
+    "website": "https://dojo.network"
+  },
+  "64": {
+    "description": "Chutes is an AI inference infrastructure subnet. Miners serve any AI model inside Docker containers on-demand; validators route requests and verify output quality. Designed as a pay-per-use decentralized AI API.",
+    "category": "Compute / Inference",
+    "github": "https://github.com/rayonlabs/chutes-miner",
+    "website": "https://chutes.ai"
+  },
+  "74": {
+    "description": "GitTensor is a decentralized code intelligence subnet. Miners analyze GitHub repositories and provide code embeddings, search, and review capabilities.",
+    "category": "Developer Tools",
+    "github": null,
+    "website": null
+  },
+  "77": {
+    "description": "Liquidity is a DeFi-focused subnet providing on-chain liquidity intelligence and optimization services across Bittensor and connected chains.",
+    "category": "DeFi",
+    "github": null,
+    "website": null
+  }
+}
